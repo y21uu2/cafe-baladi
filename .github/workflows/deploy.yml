@@ -13,8 +13,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Build site
         run: |
+          ls -la
+          Z=$(ls -1 *.zip | head -1)
+          echo "using $Z"
           mkdir -p site
-          unzip -o *.zip -d site
+          unzip -o "$Z" -d site
           ls -la site
       - name: Push to gh-pages
         run: |
