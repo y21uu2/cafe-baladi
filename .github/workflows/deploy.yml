@@ -14,7 +14,7 @@ jobs:
       - name: Build site
         run: |
           ls -la
-          Z=$(ls -1 *.zip | head -1)
+          Z=$(ls -t *.zip | head -1)
           echo "using $Z"
           mkdir -p site
           unzip -o "$Z" -d site
