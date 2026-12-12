@@ -12,7 +12,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Build site
-        run: mkdir -p site && unzip -o web.zip -d site && ls -la site
+        run: |
+          mkdir -p site
+          unzip -o *.zip -d site
+          ls -la site
       - name: Push to gh-pages
         run: |
           cd site
